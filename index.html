@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mening Saytim</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, #667eea, #764ba2);
@@ -16,37 +22,46 @@
       justify-content: center;
       padding: 20px;
     }
+
     .container {
       background: #ffffff;
       border-radius: 16px;
       padding: 32px;
       max-width: 480px;
       width: 100%;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
       text-align: center;
     }
+
     .nav {
       margin-bottom: 24px;
       padding-bottom: 16px;
       border-bottom: 1px solid #e5e7eb;
     }
+
     .nav a {
       margin: 0 8px;
       color: #4f46e5;
       text-decoration: none;
       font-weight: 600;
     }
-    .nav a:hover { text-decoration: underline; }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
     h1 {
       color: #4f46e5;
       font-size: 28px;
       margin: 16px 0;
     }
+
     p {
       color: #4b5563;
       line-height: 1.6;
       margin-bottom: 24px;
     }
+
     .btn {
       display: inline-block;
       background: #4f46e5;
@@ -57,39 +72,60 @@
       font-weight: 600;
       transition: background 0.2s;
     }
-    .btn:hover { background: #4338ca; }
+
+    .btn:hover {
+      background: #4338ca;
+    }
+
     #api-result {
       margin-top: 20px;
       color: #059669;
       font-weight: 600;
     }
+
     @media (max-width: 480px) {
-      h1 { font-size: 24px; }
-      .container { padding: 24px; }
+      h1 {
+        font-size: 24px;
+      }
+
+      .container {
+        padding: 24px;
+      }
     }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <div class="nav">
+
+    <nav class="nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-    </div>
+    </nav>
+
     <h1>Salom, Termux! 🚀</h1>
-    <p>Bu mening telefon orqali yaratgan real saytim. Endi u ko'p sahifali va backend bilan ishlaydi.</p>
+
+    <p>
+      Bu mening telefon orqali yaratgan real saytim.
+      Endi u ko'p sahifali va backend bilan ishlaydi.
+    </p>
+
     <a href="contact.html" class="btn">Bog'lanish</a>
+
     <div id="api-result"></div>
   </div>
 
   <script>
     fetch('/api/hello')
-      .then(r => r.json())
-      .then(data => {
-        document.getElementById('api-result').textContent = '✅ ' + data.message;
+      .then((r) => r.json())
+      .then((data) => {
+        document.getElementById('api-result').textContent =
+          '✅ ' + data.message;
       })
-      .catch(err => {
-        document.getElementById('api-result').textContent = '❌ Xato: ' + err.message;
+      .catch((err) => {
+        document.getElementById('api-result').textContent =
+          '❌ Xato: ' + err.message;
       });
   </script>
 </body>

@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>About - Mening Saytim</title>
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: system-ui, sans-serif;
       background: linear-gradient(135deg, #667eea, #764ba2);
@@ -13,36 +20,127 @@
       min-height: 100vh;
       padding: 20px;
     }
+
     .container {
       max-width: 800px;
       margin: 40px auto;
       background: #fff;
       padding: 32px;
       border-radius: 16px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     }
-    h1 { color: #4f46e5; margin-bottom: 16px; }
-    p { line-height: 1.8; margin-bottom: 16px; color: #4b5563; }
-    .nav { margin-bottom: 24px; }
+
+    .nav {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
     .nav a {
       margin-right: 16px;
       color: #4f46e5;
       text-decoration: none;
       font-weight: 600;
     }
-    .nav a:hover { text-decoration: underline; }
+
+    .nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      color: #4f46e5;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      color: #374151;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: 16px;
+      color: #4b5563;
+    }
+
+    ul {
+      margin-left: 24px;
+      margin-bottom: 20px;
+      color: #4b5563;
+      line-height: 1.8;
+    }
+
+    .info-box {
+      margin-top: 24px;
+      padding: 16px;
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      border-radius: 8px;
+      color: #3730a3;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 24px;
+      background: #4f46e5;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #4338ca;
+    }
   </style>
 </head>
+
 <body>
   <div class="container">
-    <div class="nav">
+
+    <nav class="nav">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-    </div>
+    </nav>
+
     <h1>Mening haqimda</h1>
-    <p>Salom! Men dasturchiman va Termux orqali mobil qurilmada sayt yaratishni o'rganayapman.</p>
-    <p>Bu sayt mening birinchi real loyiham. Kelajakda yanada murakkab funksiyalar qo'shishni rejalashtirganman.</p>
+
+    <p>
+      Salom! Men dasturchiman va Termux orqali mobil qurilmada
+      sayt yaratishni o‘rganayapman.
+    </p>
+
+    <p>
+      Bu sayt mening birinchi real loyiham. Men HTML, CSS va
+      Node.js yordamida web-loyihalar yaratmoqdaman.
+    </p>
+
+    <h2>Sayt haqida</h2>
+
+    <p>
+      Ushbu sayt bir nechta sahifadan iborat. Yuqoridagi menyu
+      orqali Home, About va Contact sahifalariga o‘tish mumkin.
+    </p>
+
+    <ul>
+      <li>Home — saytning bosh sahifasi.</li>
+      <li>About — men va loyiha haqida ma’lumot.</li>
+      <li>Contact — xabar yuborish sahifasi.</li>
+    </ul>
+
+    <div class="info-box">
+      Bu loyiha Termux muhitida yaratilmoqda va keyinchalik
+      GitHub orqali saqlanishi yoki internetga joylashtirilishi mumkin.
+    </div>
+
+    <a href="contact.html" class="btn">
+      Men bilan bog‘lanish
+    </a>
+
   </div>
 </body>
 </html>
