@@ -26,4 +26,6 @@ http.createServer((req, res) => {
   console.log('Server ishlayapti: http://localhost:' + PORT);
 });
 0
+ul
+0
 

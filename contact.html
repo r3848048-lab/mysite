@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Mening Saytim</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #1f2937;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    h1 { color: #4f46e5; margin-bottom: 24px; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; color: #374151; }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      background: #4f46e5;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #4338ca; }
+    .nav { margin-bottom: 24px; }
+    .nav a {
+      margin-right: 16px;
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    #message-status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+    }
+    .success { background: #d1fae5; color: #065f46; }
+    .error { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <h1>Bog'lanish</h1>
+    <form id="contact-form">
+      <label for="name">Ism</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+
+      <label for="message">Xabar</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+
+      <button type="submit">Yuborish</button>
+    </form>
+    <div id="message-status"></div>
+  </div>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('message-status');
+      
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
+      };
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const result = await res.json();
+        
+        if (res.ok) {
+          statusEl.textContent = 'Xabaringiz yuborildi! Rahmat!';
+          statusEl.className = 'success';
+          statusEl.style.display = 'block';
+          e.target.reset();
+        } else {
+          throw new Error(result.error || 'Xato yuz berdi');
+        }
+      } catch (err) {
+        statusEl.textContent = 'Xato: ' + err.message;
+        statusEl.className = 'error';
+        statusEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
+0
+
